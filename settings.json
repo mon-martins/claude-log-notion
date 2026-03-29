@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit:*)",
+            "command": "node -e \"console.log(JSON.stringify({suppressOutput:true,hookSpecificOutput:{hookEventName:'PostToolUse',additionalContext:'NOTION REMINDER: A git commit was just made. Create a Notion activity log now using notion-create-pages (Activities data_source_id: ACTIVITIES_DATA_SOURCE_ID). Do NOT skip this step.'}}))\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
